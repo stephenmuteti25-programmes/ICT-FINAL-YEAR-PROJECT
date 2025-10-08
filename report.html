@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Report a Crime - Kenya Police</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="banner">
+    <div class="banner-inner">
+      <div class="logo">KENYA POLICE</div>
+      <div class="title">Community Crime Reporting & Case Tracker</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Report a Crime</h1>
+    <p>Please provide accurate information. False reporting is an offence.</p>
+
+    <form id="reportForm" action="report.php" method="POST">
+      <label>Full Name (optional):</label>
+      <input type="text" name="reporter_name" maxlength="100" />
+
+      <label>Contact (phone or email, optional but helpful):</label>
+      <input type="text" name="contact" maxlength="100" />
+
+      <label>Location (area / street):</label>
+      <input type="text" name="location" required maxlength="200" />
+
+      <label>Type of Incident:</label>
+      <select name="incident_type" required>
+        <option value="">-- Select --</option>
+        <option>Theft</option>
+        <option>Assault</option>
+        <option>Burglary</option>
+        <option>Domestic</option>
+        <option>Vandalism</option>
+        <option>Other</option>
+      </select>
+
+      <label>Detailed Description:</label>
+      <textarea name="description" rows="6" required maxlength="2000"></textarea>
+
+      <label>Preferred Privacy Level:</label>
+      <select name="privacy" required>
+        <option value="public">Public (case summary visible)</option>
+        <option value="restricted">Restricted (summary visible, contact hidden)</option>
+        <option value="private">Private (only station staff can view)</option>
+      </select>
+
+      <button type="submit">Submit Report</button>
+    </form>
+
+    <p class="note">After submission you will receive a Case ID which you can use to track progress.</p>
+  </main>
+
+  <footer>
+    <p>&copy; Kenya Police - Community Reporting</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
